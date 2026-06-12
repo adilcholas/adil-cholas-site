@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-900 text-fg-400 font-sans antialiased;
+    font-feature-settings: "ss01", "cv05";
+  }
+  ::selection {
+    background: rgba(108, 123, 244, 0.3);
+    color: #edeff3;
+  }
+  *:focus-visible {
+    outline: 2px solid #6c7bf4;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-content px-6 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-eyebrow text-accent-300;
+  }
+  .balance {
+    text-wrap: balance;
+  }
+  .tabnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .spine-path {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}
+
+/* hero spine draw — runs once, respects reduced motion via the media query above */
+.spine-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: draw 1.6s cubic-bezier(0.2, 0, 0, 1) 0.3s forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
