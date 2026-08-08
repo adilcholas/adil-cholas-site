@@ -8,8 +8,8 @@ export const site = {
   location: "Kochi, India · works globally",
   links: {
     linkedin: "https://www.linkedin.com/in/adil-cholas",
-    github: "https://github.com/",
-    medium: "https://medium.com/",
+    github: "https://github.com/adilcholas",
+    medium: "https://medium.com/@adilcholas",
     cv: "/Adil_Cholas_Product_Manager.pdf",
   },
 };
